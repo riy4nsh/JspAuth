@@ -6,10 +6,12 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Edit Page</title>
+      
     </head>
     <body>
         <h1>Edit Your Data</h1>
-        <%            String id = request.getParameter("id");
+        <%            
+            String id = request.getParameter("id");
             try {
                 Class.forName("com.mysql.jdbc.Driver");
                 Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/databasename", "root", "");
@@ -22,7 +24,7 @@
         <form action="editcode.jsp" method="post">
             <input type="hidden" value="<%= id%>" name="id" />
             Update Your Name:
-            <input type="text" name="name" required value="<%= rs.getString("name")%>" /> 
+            <input class="hello" type="text" name="name" required value="<%= rs.getString("name")%>" /> 
             <br/><br/>
             Update Your Email
             <input type="text" name="email" required value="<%= rs.getString("email")%>" /> 
